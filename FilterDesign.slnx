@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../WavlabMath/WavlabMath/WavlabMath.csproj" />
+  <Project Path="FilterDesign/FilterDesign.csproj" />
+</Solution>

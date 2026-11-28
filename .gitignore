@@ -1,0 +1,8 @@
+.vs
+obj
+bin
+Release
+Debug
+Package
+TestResults
+Generated Files
