@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../../WavlabFilterWinUI3Lib/WavlabFilterWinUI3Lib/WavlabFilterWinUI3Lib.csproj" />
+  <Project Path="../../WavlabMath/WavlabMath/WavlabMath.csproj" />
+  <Project Path="LSMFilter/LSMFilter.csproj" />
+</Solution>

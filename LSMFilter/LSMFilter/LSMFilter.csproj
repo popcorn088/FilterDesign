@@ -7,7 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\WavlabMath\WavlabMath\WavlabMath.csproj" />
+    <ProjectReference Include="..\..\..\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib.csproj" />
+    <ProjectReference Include="..\..\..\WavlabMath\WavlabMath\WavlabMath.csproj" />
   </ItemGroup>
 
 </Project>
