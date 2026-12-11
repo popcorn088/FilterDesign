@@ -1,9 +1,7 @@
 ﻿using System.Collections.ObjectModel;
-using System.Numerics;
 using WavlabFilterWinUI3Lib;
 using WavlabMath;
 using WavlabMath.Algebra;
-using WavlabMath.Approximation;
 using static WavlabMath.Optimization.Remez;
 using Opt = WavlabMath.Optimization;
 
@@ -19,7 +17,7 @@ namespace FilterDesign
 
         public int Length { get; private set; } = 0;
 
-        private static double Error(double[] numCoefs, double fp,double fs, double f)
+        private static double Error(double[] numCoefs, double fp, double fs, double f)
         {
             var freqRes = Characteristics.Type1FrequencyResponse(numCoefs, f);
             return Desired(fp, fs, f) - freqRes;
@@ -27,12 +25,12 @@ namespace FilterDesign
 
         private static double Desired(double fp, double fs, double f)
         {
-            if ((0 <= f) && (f <= (fp + fp * 0.00001)))
+            if ((0 <= f) && (f <= fp))
             {
                 return 1.0;
             }
 
-            if (((fs - fs * 0.00001) <= f) && (f <= 0.5))
+            if ((fs <= f) && (f <= 0.5))
             {
                 return 0.0;
             }
@@ -90,49 +88,8 @@ namespace FilterDesign
             }
             var initDomains = new List<List<double>>() { passDomain, stopDomain };
 
-            // Debug
-            /*
-            var str = string.Empty;
-            for (double f = 0; f <= 0.5; f += 0.01)
-            {
-                str += $"{f},{Error(lsm.NumCoefs.ToArray(), fp, fs, f)}" + Environment.NewLine;
-            }
-            str += "extrema" + Environment.NewLine;
-            for (int i = 0; i < extrema.Count; i++)
-            {
-                str += $"{extrema[i].X},{extrema[i].Y}" + Environment.NewLine;
-            }
-            File.WriteAllText("RemeaFilter.csv", str);
-            */
-            // chebyshevは正規化周波数に対応していないので角周波数に変換
-            /*
-            passDomain.Clear();
-            for (int i = 0; i < extrema.Count; i++)
-            {
-                if (0 <= extrema[i].X && extrema[i].X <= fp)
-                {
-                    passDomain.Add(extrema[i].X * 2 * Math.PI);
-                }
-             }
-            stopDomain.Clear();
-            for (int i = 0; i < extrema.Count; i++)
-            {
-                if (fs <= extrema[i].X && extrema[i].X <= 0.5)
-                {
-                    stopDomain.Add(extrema[i].X * 2 * Math.PI);
-                }
-            }
-            for (int i = 0; i < fixedPoints.Count; i++)
-            {
-                fixedPoints[i] = fixedPoints[i] * 2 * Math.PI;
-            }
-            domains.Clear();
-            domains.Add(passDomain);
-            domains.Add(stopDomain);
-            */
-
             var transfer = new TransferFunction();
-            var response = Opt.Remez.Algorithm((f) => Desired(fp, fs, f), transfer, initDomains, fixedPoints, brentRelativeTolerance, brentAbsoluteTolerance, remezTolerance, brentMaxIteration, remezMaxIteration);
+            var response = Opt.Remez.Algorithm((f) => Desired(fp, fs, f), transfer, initDomains, 1001, fixedPoints, brentRelativeTolerance, brentAbsoluteTolerance, remezTolerance, brentMaxIteration, remezMaxIteration);
 
             return response;
         }
