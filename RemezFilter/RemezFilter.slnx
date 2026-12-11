@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RemezFilter.Test/RemezFilter.Test.csproj" Id="012d841e-c779-49ac-92ac-1cb6c7ed9081" />
+  <Project Path="RemezFilter/RemezFilter.csproj" />
+</Solution>
