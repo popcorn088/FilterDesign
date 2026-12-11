@@ -1,14 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib.csproj" />
-    <ProjectReference Include="..\..\..\WavlabMath\WavlabMath\WavlabMath.csproj" />
+    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.0" />
+    <PackageReference Include="WavlabMath" Version="1.6.1" />
   </ItemGroup>
 
 </Project>
