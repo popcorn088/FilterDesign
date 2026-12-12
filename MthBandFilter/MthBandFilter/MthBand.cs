@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using WavlabFilterWinUI3Lib;
 
-namespace MthBandFilter
+namespace FilterDesign
 {
     public class MthBand : IFilter
     {
