@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.0" />
+    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.1" />
   </ItemGroup>
 
 </Project>
