@@ -9,9 +9,9 @@ namespace FilterDesign
 
         public ObservableCollection<double> DenCoefs { get; } = new();
 
-        public int Delay { get; }
+        public int Delay { get; private set; }
 
-        public int Length { get; }
+        public int Length { get; private set; }
         public static ZeroHold Design(int division)
         {
             var zeroHold = new ZeroHold();
@@ -19,6 +19,9 @@ namespace FilterDesign
             {
                 zeroHold.NumCoefs.Add((double)1.0 / division);
             }
+
+            zeroHold.Delay = (division - 1) / 2;
+            zeroHold.Length = division;
 
             return zeroHold;
         }
