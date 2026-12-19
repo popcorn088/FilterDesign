@@ -1,13 +1,24 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	<RootNamespace>FilterDesign</RootNamespace>
+	  <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.1" />
+    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.2.0" />
   </ItemGroup>
 
+	<Target Name="CopyNuGetPackage" AfterTargets="Pack">
+		<Copy SourceFiles="$(PackageOutputPath)\$(PackageId).$(PackageVersion).nupkg" DestinationFolder="$(MSBuildProjectDirectory)\..\..\..\NuGet" SkipUnchangedFiles="true" />
+	</Target>
+
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'
+                       Or '$(TargetFramework)' == 'net9.0'">
+		<SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+	</PropertyGroup>
 </Project>

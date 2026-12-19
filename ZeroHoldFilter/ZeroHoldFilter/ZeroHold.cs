@@ -5,22 +5,24 @@ namespace FilterDesign
 {
     public class ZeroHold : IFilter
     {
-        public ObservableCollection<double> NumCoefs { get; } = new();
+        public ObservableCollection<double> NumCoefs { get; } = [];
 
-        public ObservableCollection<double> DenCoefs { get; } = new();
+        public ObservableCollection<double> DenCoefs { get; } = [];
 
-        public int Delay { get; private set; }
+        public double Delay { get; private set; }
 
         public int Length { get; private set; }
         public static ZeroHold Design(int division)
         {
+            ArgumentOutOfRangeException.ThrowIfLessThan(division, 2);
+
             var zeroHold = new ZeroHold();
             for (int i = 0; i < division; i++)
             {
                 zeroHold.NumCoefs.Add((double)1.0 / division);
             }
 
-            zeroHold.Delay = (division - 1) / 2;
+            zeroHold.Delay = (division - 1.0) / 2.0;
             zeroHold.Length = division;
 
             return zeroHold;
