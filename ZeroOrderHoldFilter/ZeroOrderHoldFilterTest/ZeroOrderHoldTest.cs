@@ -1,6 +1,6 @@
 using FilterDesign;
 
-namespace ZeroHoldFilterTest
+namespace ZeroOrderHoldFilterTest
 {
     public class ZeroOrderHoldTest
     {
