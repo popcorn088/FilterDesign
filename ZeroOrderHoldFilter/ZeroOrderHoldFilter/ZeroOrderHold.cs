@@ -3,7 +3,7 @@ using WavlabFilterWinUI3Lib;
 
 namespace FilterDesign
 {
-    public class ZeroHold : IFilter
+    public class ZeroOrderHold : IFilter
     {
         public ObservableCollection<double> NumCoefs { get; } = [];
 
@@ -12,11 +12,11 @@ namespace FilterDesign
         public double Delay { get; private set; }
 
         public int Length { get; private set; }
-        public static ZeroHold Design(int division)
+        public static ZeroOrderHold Design(int division)
         {
             ArgumentOutOfRangeException.ThrowIfLessThan(division, 2);
 
-            var zeroHold = new ZeroHold();
+            var zeroHold = new ZeroOrderHold();
             for (int i = 0; i < division; i++)
             {
                 zeroHold.NumCoefs.Add((double)1.0 / division);

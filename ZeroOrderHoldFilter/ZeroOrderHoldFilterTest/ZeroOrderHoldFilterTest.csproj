@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ZeroHoldFilter\ZeroHoldFilter.csproj" />
+    <ProjectReference Include="..\ZeroOrderHoldFilter\ZeroOrderHoldFilter.csproj" />
   </ItemGroup>
 
 </Project>

@@ -2,12 +2,12 @@ using FilterDesign;
 
 namespace ZeroHoldFilterTest
 {
-    public class ZeroHoldTest
+    public class ZeroOrderHoldTest
     {
         [Fact]
         public void Properties()
         {
-            var zeroHold = new ZeroHold();
+            var zeroHold = new ZeroOrderHold();
 
             // NumCoefs
             Assert.Empty(zeroHold.NumCoefs);
@@ -29,7 +29,7 @@ namespace ZeroHoldFilterTest
         [Fact]
         public void Design()
         {
-            var zeroHold = ZeroHold.Design(2);
+            var zeroHold = ZeroOrderHold.Design(2);
 
             Assert.Equal(2, zeroHold.NumCoefs.Count);
             Assert.Empty(zeroHold.DenCoefs);
@@ -42,7 +42,7 @@ namespace ZeroHoldFilterTest
         [Fact]
         public void Design_Exception()
         {
-            _ = Assert.Throws<ArgumentOutOfRangeException>(() => ZeroHold.Design(1));
+            _ = Assert.Throws<ArgumentOutOfRangeException>(() => ZeroOrderHold.Design(1));
         }
     }
 }

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ZeroOrderHoldFilter/ZeroOrderHoldFilter.csproj" />
+  <Project Path="ZeroOrderHoldFilterTest/ZeroOrderHoldFilterTest.csproj" Id="7fcb6665-1c25-485d-9d1e-bc37fb89653c" />
+</Solution>
