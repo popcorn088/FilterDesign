@@ -6,13 +6,19 @@ namespace FilterDesign
 {
     public class LSM : IFilter
     {
-        public ObservableCollection<double> NumCoefs { get; } = new();
-        public ObservableCollection<double> DenCoefs { get; } = new();
-        public int Delay { get; private set; } = 0;
+        public ObservableCollection<double> NumCoefs { get; } = [];
+        public ObservableCollection<double> DenCoefs { get; } = [];
+        public double Delay { get; private set; } = 0;
         public int Length { get; private set; } = 0;
 
         public static LSM Design(double fp, double fs, int delay, int length)
         {
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(fp, 0.0);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(fp, fs);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(fp, 0.5);
+            ArgumentOutOfRangeException.ThrowIfLessThan(delay, 0);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(delay, length);
+
             double omegaP = 2 * Math.PI * fp;
             double omegaS = 2 * Math.PI * fs;
             var S = new Matrix(length, length);
