@@ -47,7 +47,7 @@ namespace MthBandFilterTest
                 return Task.CompletedTask;
             });
 
-            _ = MthBand.FirstBlock(1, 10, 10, false);
+            _ = MthBand.FirstBlock(1, 10, 9, false);
         }
 
         [Fact]
@@ -59,7 +59,7 @@ namespace MthBandFilterTest
                 return Task.CompletedTask;
             });
 
-            _ = MthBand.FirstBlock(1, 1, 1, false);
+            _ = MthBand.FirstBlock(1, 1, 0, false);
         }
 
         [Fact]
@@ -153,7 +153,7 @@ namespace MthBandFilterTest
                 return Task.CompletedTask;
             });
 
-            _ = MthBand.FirstBlock(1, 10, 10, false);
+            _ = MthBand.FirstBlock(1, 10, 9, false);
         }
 
         [Fact]
@@ -165,7 +165,7 @@ namespace MthBandFilterTest
                 return Task.CompletedTask;
             });
 
-            _ = MthBand.FirstBlock(1, 1, 1, false);
+            _ = MthBand.FirstBlock(1, 1, 0, false);
         }
 
         [Fact]

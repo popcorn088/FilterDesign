@@ -20,7 +20,7 @@ namespace FilterDesign
             if (!linearPhase)
             {
                 ArgumentOutOfRangeException.ThrowIfLessThan(delay, 0);
-                ArgumentOutOfRangeException.ThrowIfGreaterThan(delay, numberOfSubband * regularity);
+                ArgumentOutOfRangeException.ThrowIfGreaterThan(delay, numberOfSubband * regularity - 1);
             }
 
             bool rOddMEvenLinerPhaseFlag = false;
@@ -101,7 +101,7 @@ namespace FilterDesign
             if (!linearPhase)
             {
                 ArgumentOutOfRangeException.ThrowIfLessThan(delay, 0);
-                ArgumentOutOfRangeException.ThrowIfGreaterThan(delay, numberOfSubband * regularity);
+                ArgumentOutOfRangeException.ThrowIfGreaterThan(delay, numberOfSubband * regularity - 1);
             }
 
             var ret = new List<double>();
