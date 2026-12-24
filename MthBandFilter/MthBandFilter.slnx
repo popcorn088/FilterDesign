@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MthBandFilter/MthBandFilter.csproj" />
+  <Project Path="MthBandFilterTest/MthBandFilterTest.csproj" Id="92489253-152a-4af0-bccf-4206e5e7f4a0" />
+</Solution>
